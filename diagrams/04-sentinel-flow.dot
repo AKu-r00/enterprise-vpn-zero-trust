@@ -1,0 +1,16 @@
+digraph G {
+graph [bgcolor="white",fontname="DejaVu Sans",pad=0.25,nodesep=0.35,ranksep=0.55,labelloc=t,fontsize=23,fontcolor="#16324F"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#17334C",fillcolor="#EAF1F7",color="#A4B8C9",margin="0.17,0.11"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#657F94",fontcolor="#426075",arrowsize=0.8,penwidth=1.5];
+label="Sentinel | distributed defensive feedback";
+
+rankdir=TB;
+a [label="Remote gateway\nPolicy violations",fillcolor="#DCEBF8"];
+b [label="Site gateway\nPre-NAT policy violations",fillcolor="#DCEBF8"];
+c [label="Sentinel instances\nKernel journal ingestion"];
+d [label="Parse + attribute\nCount by observed source"];
+e [label="Bounded response\nTemporary isolation",fillcolor="#FCEBD9"];
+f [label="Recovery / review\nRelease and log outcome",fillcolor="#DCEEE7",color="#25876C"];
+{rank=same;a;b;} a -> c; b -> c; c -> d -> e -> f;
+
+}

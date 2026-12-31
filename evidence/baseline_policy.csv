@@ -1,0 +1,13 @@
+origin,service,recorded_result,evidence_type
+RH remote,RH,ALLOW,terminal_content
+RH remote,Finance,DENY,terminal_no_matching_content
+RH remote,Dev,NOT_EVIDENCED,none
+Finance remote,RH,DENY,terminal_no_matching_content
+Finance remote,Finance,ALLOW,terminal_content
+Finance remote,Dev,NOT_EVIDENCED,none
+Dev site,RH,DENY,operator_confirmation
+Dev site,Finance,DENY,operator_confirmation
+Dev site,Dev,ALLOW,operator_confirmation
+Security gateway,RH,ALLOW,terminal_content
+Security gateway,Finance,ALLOW,terminal_content
+Security gateway,Dev,ALLOW,terminal_content

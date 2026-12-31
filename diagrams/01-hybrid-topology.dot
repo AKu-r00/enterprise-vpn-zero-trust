@@ -1,0 +1,24 @@
+digraph G {
+graph [bgcolor="white",fontname="DejaVu Sans",pad=0.25,nodesep=0.35,ranksep=0.55,labelloc=t,fontsize=23,fontcolor="#16324F"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#17334C",fillcolor="#EAF1F7",color="#A4B8C9",margin="0.17,0.11"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#657F94",fontcolor="#426075",arrowsize=0.8,penwidth=1.5];
+label="Enterprise VPN | hybrid remote and site-to-site";
+
+rankdir=TB;
+client [label="client-vpn\nRemote employee simulator\nTransit 10.10.10.2\nRH: wg0 / 10.0.0.2\nFinance: wg1 / 10.0.0.3",fillcolor="#E1EFF9"];
+dev [label="dev-vpn\nDev workstation\n192.168.60.10"];
+site [label="sec-vpn\nSite gateway + Security\nTransit 10.10.10.4\nSite LAN 192.168.60.1\nwgsite: 10.0.0.10\nZTSITE + NAT",fillcolor="#DCEEE7"];
+transit [label="net-lab\n10.10.10.0/24\nSimulated transit",shape=box,fillcolor="#F0F3F5"];
+server [label="server-vpn\nCentral gateway\nTransit 10.10.10.1\nProtected LAN 192.168.50.1\nwg0: 10.0.0.1\nZEROTRUST + Glass + Sentinel",fillcolor="#DCEEE7",color="#25876C",penwidth=2];
+internal [label="net-inside 192.168.50.0/24\ninterne / 192.168.50.10\nRH :8081  |  Finance :8082\nDev :8083",fillcolor="#E1EFF9"];
+site_lan [label="net-site\n192.168.60.0/24",fillcolor="#F0F3F5"];
+dev -> site_lan [dir=both]; site_lan -> site [dir=both];
+{rank=same;client;site;}
+client -> transit [dir=both,label="2 individual peers"];
+site -> transit [dir=both,label="1 site peer"];
+transit -> server [dir=both,label="Encrypted VPN transport"];
+server -> internal [dir=both,label="Protected LAN"];
+
+
+
+}

@@ -1,0 +1,22 @@
+digraph G {
+graph [bgcolor="white",fontname="DejaVu Sans",pad=0.25,nodesep=0.35,ranksep=0.55,labelloc=t,fontsize=23,fontcolor="#16324F"];
+node [shape=box,style="rounded,filled",fontname="DejaVu Sans",fontsize=12,fontcolor="#17334C",fillcolor="#EAF1F7",color="#A4B8C9",margin="0.17,0.11"];
+edge [fontname="DejaVu Sans",fontsize=10,color="#657F94",fontcolor="#426075",arrowsize=0.8,penwidth=1.5];
+label="Four layers | transport, policy, visibility and response";
+
+rankdir=TB;
+clients [label="Remote peers + routed site clients"];
+core [label="CORE\nWireGuard, routing, forwarding\nPeer provisioning",fillcolor="#DCEBF8"];
+zt [label="ZERO-TRUST\nCentral remote chain + site pre-NAT chain",fillcolor="#DCEEE7",color="#25876C"];
+services [label="Protected business demo services\nRH / Finance / Dev"];
+logs [label="Kernel policy events"];
+sentinel [label="SENTINEL (Go)\nDistributed violation detection\nReversible defensive isolation",fillcolor="#FCEBD9",color="#D39F5E"];
+glass [label="GLASS (Go)\nPeer metrics • history • capture comparison\nCombined policy view • management",fillcolor="#DCEBF8"];
+clients -> core -> zt -> services;
+zt -> logs -> sentinel;
+sentinel -> zt [style=dashed,label="Controlled response",constraint=false];
+core -> glass [label="Peer / traffic state"]; logs -> glass [label="Events"];
+glass -> zt [style=dashed,label="Scoped management",constraint=false];
+{rank=same;zt;glass;}
+
+}
